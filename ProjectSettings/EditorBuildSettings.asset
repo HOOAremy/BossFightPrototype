@@ -9,7 +9,7 @@ EditorBuildSettings:
     path: Assets/Scenes/Lobby.unity
     guid: df8b77d019a8eb64491d6f7ce5a4c112
   - enabled: 1
-    path: Assets/Scenes/BossOneFight.unity
+    path: Assets/Scenes/Boss1.unity
     guid: 65f88b89bb3ad994bad1d4ce589bf085
   - enabled: 1
     path: Assets/Scenes/BossLobby.unity

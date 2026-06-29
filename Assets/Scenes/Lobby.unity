@@ -273,6 +273,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Teleport
       objectReference: {fileID: 0}
+    - target: {fileID: 977715591849233012, guid: f9742bc4abe15f24aaa796ea7295d7c1, type: 3}
+      propertyPath: m_SortingOrder
+      value: -1
+      objectReference: {fileID: 0}
     - target: {fileID: 1520103444311629242, guid: f9742bc4abe15f24aaa796ea7295d7c1, type: 3}
       propertyPath: ClickButton
       value: 
