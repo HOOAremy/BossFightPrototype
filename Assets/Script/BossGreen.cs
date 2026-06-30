@@ -12,13 +12,12 @@ public class BossGreen : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-    
+        if (Time.timeScale == 0f) return;
     }
 
     public void TakeDamage(float damage)
     {
         hp -= damage;
-        Debug.Log("Boss get hit ");
         Debug.Log(hp);
     }
 }

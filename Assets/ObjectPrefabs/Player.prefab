@@ -28,8 +28,8 @@ Transform:
   m_GameObject: {fileID: 160552529821503343}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 1.14, z: 0}
-  m_LocalScale: {x: 0.3, y: 0.3, z: 1}
+  m_LocalPosition: {x: -0, y: 1.28, z: 0}
+  m_LocalScale: {x: 0.3, y: 0.32, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 5475616234287158352}
@@ -81,7 +81,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 1
+  m_SortingOrder: 2
   m_MaskInteraction: 0
   m_Sprite: {fileID: -5520591478695831048, guid: 76d2356fcefa3284fbbfc752803d98cc, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -130,6 +130,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   animator: {fileID: 1748104598159370809}
   attackCooldown: 0.3
+  cam: {fileID: 0}
+  coneAngle: 80
+  angleOffset: -90
+  slashPivot: {fileID: 5475616234287158352}
+  attackPoint: {fileID: 5475616234287158352}
+  attackRange: 2.5
+  damage: 10
+  Enemy:
+    serializedVersion: 2
+    m_Bits: 64
 --- !u!1 &1079346064992086573
 GameObject:
   m_ObjectHideFlags: 0
@@ -318,13 +328,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   attackPoint: {fileID: 8040398030442507053}
   attackRange: 2.5
-  Enemy:
-    serializedVersion: 2
-    m_Bits: 64
-  damage: 10
-  coneAngle: 100
-  cam: {fileID: 0}
-  SwordAnimation: {fileID: 0}
+  SwordAnimation: {fileID: 160552529821503343}
 --- !u!1 &5716600130645417161
 GameObject:
   m_ObjectHideFlags: 0
@@ -349,11 +353,11 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5716600130645417161}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalRotation: {x: -0, y: -0, z: -0.002367434, w: -0.99999726}
+  m_LocalPosition: {x: -0.02, y: 0.01, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 770680491457607512}
   m_Father: {fileID: 8040398030442507053}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 360.271}

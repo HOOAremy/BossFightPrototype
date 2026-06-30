@@ -5,18 +5,18 @@ using UnityEngine.SceneManagement;
 public class BossSelect : MonoBehaviour
 {
     [SerializeField] private GameObject[] circles;
-
-    private int index = 0;
+    bool enter;
+    private int index = 1;
     private int BossLock;
 
     public enum BossIndex
     {
-        Lobby,Boss1,Boss2
+        Enter, Lobby, Boss1, Boss2
     }
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        BossLock = PlayerPrefs.GetInt("BossLock", 1);
+        BossLock = PlayerPrefs.GetInt("BossLock", 2);
         ShowHighlight();
     }
 
@@ -31,22 +31,23 @@ public class BossSelect : MonoBehaviour
             if (index > BossLock) index -= 1;
             ShowHighlight();
         }
-        if (kb.aKey.wasPressedThisFrame || kb.leftArrowKey.wasPressedThisFrame )
+        if (kb.aKey.wasPressedThisFrame || kb.leftArrowKey.wasPressedThisFrame)
         {
             index--;
-            if (index < 0) index += 1;
+            if (index < 1) index += 1;
             ShowHighlight();
         }
         string SelectName = circles[index].name;
-        if (kb.enterKey.wasPressedThisFrame)
+        if (kb.enterKey.wasPressedThisFrame || enter)
         {
             SceneManager.LoadScene(SelectName);
         }
+
     }
 
     void ShowHighlight()
     {
-        for (int i = 0; i < circles.Length; i++)
+        for (int i = 1; i < circles.Length; i++)
         {
             Transform hightlight = circles[i].transform.Find("Highlight");
             hightlight.gameObject.SetActive(i == index);
@@ -56,7 +57,11 @@ public class BossSelect : MonoBehaviour
 
     public void ClickSelect (BossIndex Circleindex)
     {
-        index = (int)Circleindex;
-        ShowHighlight();
+        if ( Circleindex != 0)
+        {
+            index = (int)Circleindex;
+            ShowHighlight();
+        }
+        else enter = true;
     }
 }

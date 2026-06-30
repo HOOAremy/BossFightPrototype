@@ -23,6 +23,7 @@ public class SwordAnimation : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        if (Time.timeScale == 0f) return;
         Mouse mouse = Mouse.current;
         if (mouse == null) return;
         if (mouse.leftButton.wasPressedThisFrame)
