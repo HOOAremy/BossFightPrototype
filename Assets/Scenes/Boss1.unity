@@ -1983,6 +1983,22 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8723558228826617528, guid: 8b70089fe50729c4cb57adc9fa9214d0, type: 3}
+      propertyPath: cam
+      value: 
+      objectReference: {fileID: 1107180152}
+    - target: {fileID: 8723558228826617528, guid: 8b70089fe50729c4cb57adc9fa9214d0, type: 3}
+      propertyPath: slashPivot
+      value: 
+      objectReference: {fileID: 812050751}
+    - target: {fileID: 8723558228826617528, guid: 8b70089fe50729c4cb57adc9fa9214d0, type: 3}
+      propertyPath: attackPoint
+      value: 
+      objectReference: {fileID: 812050751}
+    - target: {fileID: 8723558228826617528, guid: 8b70089fe50729c4cb57adc9fa9214d0, type: 3}
+      propertyPath: Enemy.m_Bits
+      value: 64
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
