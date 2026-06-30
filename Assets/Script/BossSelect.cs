@@ -5,8 +5,14 @@ using UnityEngine.SceneManagement;
 public class BossSelect : MonoBehaviour
 {
     [SerializeField] private GameObject[] circles;
+
     private int index = 0;
     private int BossLock;
+
+    public enum BossIndex
+    {
+        Lobby,Boss1,Boss2
+    }
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -46,5 +52,11 @@ public class BossSelect : MonoBehaviour
             hightlight.gameObject.SetActive(i == index);
         }
 
+    }
+
+    public void ClickSelect (BossIndex Circleindex)
+    {
+        index = (int)Circleindex;
+        ShowHighlight();
     }
 }

@@ -585,6 +585,14 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 1795220431595633078, guid: f67f20fcffe69294b8973a378a5560a2, type: 3}
+      propertyPath: myboss
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1795220431595633078, guid: f67f20fcffe69294b8973a378a5560a2, type: 3}
+      propertyPath: bossselect
+      value: 
+      objectReference: {fileID: 400533645}
     - target: {fileID: 8329301766185747652, guid: f67f20fcffe69294b8973a378a5560a2, type: 3}
       propertyPath: m_Name
       value: Boss1
@@ -1007,6 +1015,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 1795220431595633078, guid: f67f20fcffe69294b8973a378a5560a2, type: 3}
+      propertyPath: bossselect
+      value: 
+      objectReference: {fileID: 400533645}
     - target: {fileID: 8329301766185747652, guid: f67f20fcffe69294b8973a378a5560a2, type: 3}
       propertyPath: m_Name
       value: Lobby
