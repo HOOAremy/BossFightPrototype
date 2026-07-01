@@ -1,14 +1,20 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.UI;
 public class PlayerController : MonoBehaviour
 {
-    [SerializeField] private float PlayerSpeed = 5f;
+    [SerializeField] private float playerSpeed = 10f;
+    [SerializeField] private float playerMaxhp = 100f;
+    [SerializeField] private Image HpFill;
+
+    float playerCurrenthp;
     private Rigidbody2D rb;
     private Vector2 move;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         rb = GetComponent<Rigidbody2D>();
+        playerCurrenthp = playerMaxhp;
     }
 
     // Update is called once per frame
@@ -27,6 +33,17 @@ public class PlayerController : MonoBehaviour
 
     private void FixedUpdate()
     {
-        rb.linearVelocity = move * PlayerSpeed; 
+        rb.linearVelocity = move * playerSpeed; 
+    }
+
+    public void PlayerTakeDamage(float Damage)
+    {
+        playerCurrenthp -= Damage;
+        UpdateHPbar();
+    }
+
+    void UpdateHPbar()
+    {
+        HpFill.fillAmount = playerCurrenthp / playerMaxhp;
     }
 }
