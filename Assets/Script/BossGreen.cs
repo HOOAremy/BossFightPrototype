@@ -16,14 +16,16 @@ public class BossGreen : MonoBehaviour
     [SerializeField] private float shakeStrength = 0.1f;
 
     //skill2
-    [SerializeField] private int Skill2Speed;
+    [SerializeField] private int skill2Speed = 15;
     [SerializeField] private Transform playerPosition;
-    private bool isDashing;
+    [SerializeField] private int Skill2Damage = 30;
+    private bool alreadyGetAttack2 = false;
+    private bool Skill2Attack = false;
+    
 
     float currentHP;
     private bool changePhase = true;
     bool phase2 = true;
-    bool Skill2Active = false;
     Rigidbody2D rb;
     
     void Start()
@@ -56,17 +58,16 @@ public class BossGreen : MonoBehaviour
             int choice = Random.Range(0, 7);
             if (choice < 4)
             {
-                StartCoroutine(Skill1_1());
-            }/*
+                yield return StartCoroutine(Skill1_1());
+            }
             else if (choice < 6 )
             {
-                StartCoroutine(Skill2_1());
-            } 
+                yield return StartCoroutine(Skill2_1());
+            } /*
             else
             {
 
             } */
-            yield return new WaitForSeconds(2f);
         }
     }IEnumerator Skill1_1()
     {
@@ -75,14 +76,15 @@ public class BossGreen : MonoBehaviour
         yield return new WaitForSeconds(0.4f);
         GameObject bullet = Instantiate(bulletPrefab, transform.position, Quaternion.identity);
         Invoke(nameof(HideSmile),1f);
-    }/*IEnumerator Skill2_1()
+    }IEnumerator Skill2_1()
     {
-        StartCoroutine(Shake());
+        yield return StartCoroutine(Shake());
         BossSmile.SetActive(true);
-        StartCoroutine(BossDash());
-
+        yield return StartCoroutine(BossDash()); yield return new WaitForSeconds(0.8f); BossSmile.SetActive(true);
+        yield return StartCoroutine(BossDash()); yield return new WaitForSeconds(0.8f); BossSmile.SetActive(true);
+        yield return StartCoroutine(BossDash());
         ;
-    }*/IEnumerator Shake()
+    }IEnumerator Shake()
     {
         Vector3 originalPos = transform.localPosition;
         float elapsed = 0f;
@@ -96,12 +98,20 @@ public class BossGreen : MonoBehaviour
             yield return null;
         }
         transform.localPosition = originalPos;
-    }/*IEnumerator BossDash()
+    }IEnumerator BossDash()
     {
-        isDashing = true;
+        Skill2Attack = true;
         Vector2 Target = playerPosition.position;
-        Vector2 dir = (Target - (Vector2)transform.position)
-    }*/
+        Vector2 dir = (Target - (Vector2)transform.position).normalized;
+        rb.linearVelocity = dir * skill2Speed;
+        float distance = Vector2.Distance(transform.position, Target);
+        float duration = distance / skill2Speed;
+        yield return new WaitForSeconds(duration);
+        rb.linearVelocity = Vector2.zero;   
+        Skill2Attack = false;
+        alreadyGetAttack2 = false;
+        HideSmile();
+    }
     public void TakeDamage(float damage)
     {
         currentHP -= damage;
@@ -149,4 +159,13 @@ public class BossGreen : MonoBehaviour
     {
 
     } */
+    private void OnCollisionStay2D(Collision2D other)
+    {
+        if (other.gameObject.layer == LayerMask.NameToLayer("Player") && Skill2Attack && !alreadyGetAttack2)
+        {
+            PlayerController playerHP = other.gameObject.GetComponent<PlayerController>();
+            playerHP.PlayerTakeDamage(Skill2Damage);
+            alreadyGetAttack2 = true;
+        }
+    }
 }

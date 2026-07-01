@@ -17,8 +17,6 @@ public class BossBulletScript : MonoBehaviour
         Destroy(gameObject, 20);
     }
 
-    // Update is called once per frame
-
     void FixedUpdate()
     {
         if (Time.timeScale == 0) return;
@@ -31,7 +29,9 @@ public class BossBulletScript : MonoBehaviour
         {
             PlayerController playerHP = other.GetComponent<PlayerController>();
             playerHP.PlayerTakeDamage(damage);
-            Destroy(gameObject);
+            if (!playerHP.isDashing) {
+                Destroy(gameObject);
+            }
         }
     }
 

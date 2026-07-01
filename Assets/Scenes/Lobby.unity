@@ -334,6 +334,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: -2490958529440400426, guid: 8b70089fe50729c4cb57adc9fa9214d0, type: 3}
+      propertyPath: m_Enabled
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 640671984592003361, guid: 8b70089fe50729c4cb57adc9fa9214d0, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 1079346064992086573, guid: 8b70089fe50729c4cb57adc9fa9214d0, type: 3}
       propertyPath: m_Name
       value: Player

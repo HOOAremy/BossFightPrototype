@@ -26,16 +26,14 @@ public class SwordAnimation : MonoBehaviour
         if (Time.timeScale == 0f) return;
         Mouse mouse = Mouse.current;
         if (mouse == null) return;
-        if (mouse.leftButton.wasPressedThisFrame)
+
+        if (mouse.leftButton.wasPressedThisFrame && Time.time >= lastAttackTime + attackCooldown)
         {
             Vector2 dir = facing();
             float angle = Mathf.Atan2(dir.y, dir.x) * Mathf.Rad2Deg;
             slashPivot.rotation = Quaternion.Euler(0, 0, angle + angleOffset);
-            if (Time.time >= lastAttackTime + attackCooldown)
-            {
-                animator.SetTrigger("Attack");
-                lastAttackTime = Time.time;
-            }
+            animator.SetTrigger("Attack");
+            lastAttackTime = Time.time;
         }
     }
 
@@ -61,6 +59,6 @@ public class SwordAnimation : MonoBehaviour
     {
         Vector2 mouseScreen = Mouse.current.position.ReadValue();
         Vector3 mouseWorld = cam.ScreenToWorldPoint(mouseScreen);
-        return ((Vector2)mouseWorld - (Vector2)transform.position).normalized;
+        return ((Vector2)mouseWorld - (Vector2)slashPivot.position).normalized;
     }
 }
