@@ -107,7 +107,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 92d7f399d80080b40b31de218516c905, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  speed: 30
+  speed: 25
   damage: 20
 --- !u!50 &4184378512077329111
 Rigidbody2D:

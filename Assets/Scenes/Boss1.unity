@@ -256,11 +256,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 34052107}
   m_CullTransparentMesh: 1
---- !u!1 &272727555 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 1260676035378969149, guid: 8b70089fe50729c4cb57adc9fa9214d0, type: 3}
-  m_PrefabInstance: {fileID: 2059057037}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &396051142
 GameObject:
   m_ObjectHideFlags: 0
@@ -1090,7 +1085,7 @@ GameObject:
   - component: {fileID: 1313040263}
   m_Layer: 6
   m_Name: BossGreen
-  m_TagString: Untagged
+  m_TagString: Boss
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -1259,6 +1254,9 @@ MonoBehaviour:
   skill2Speed: 25
   playerPosition: {fileID: 471479100}
   Skill2Damage: 30
+  Skill2Attack: 0
+  knockbackDuration: 0.15
+  DashGetParry: 0
 --- !u!1 &1337281558
 GameObject:
   m_ObjectHideFlags: 0
@@ -1692,6 +1690,11 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1479425925}
   m_CullTransparentMesh: 1
+--- !u!1 &1550245171 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6320565512397827885, guid: 8b70089fe50729c4cb57adc9fa9214d0, type: 3}
+  m_PrefabInstance: {fileID: 2059057037}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1716990795
 GameObject:
   m_ObjectHideFlags: 0
@@ -2370,55 +2373,11 @@ PrefabInstance:
       propertyPath: HpFill
       value: 
       objectReference: {fileID: 914463340}
-    - target: {fileID: 640671984592003361, guid: 8b70089fe50729c4cb57adc9fa9214d0, type: 3}
-      propertyPath: Remilia
-      value: 
-      objectReference: {fileID: 272727555}
-    - target: {fileID: 640671984592003361, guid: 8b70089fe50729c4cb57adc9fa9214d0, type: 3}
-      propertyPath: dashSpeed
-      value: 15
-      objectReference: {fileID: 0}
-    - target: {fileID: 640671984592003361, guid: 8b70089fe50729c4cb57adc9fa9214d0, type: 3}
-      propertyPath: isDashing
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 640671984592003361, guid: 8b70089fe50729c4cb57adc9fa9214d0, type: 3}
-      propertyPath: dashCooldown
-      value: 0.8
-      objectReference: {fileID: 0}
-    - target: {fileID: 640671984592003361, guid: 8b70089fe50729c4cb57adc9fa9214d0, type: 3}
-      propertyPath: dashDuration
-      value: 0.3
-      objectReference: {fileID: 0}
     - target: {fileID: 1079346064992086573, guid: 8b70089fe50729c4cb57adc9fa9214d0, type: 3}
       propertyPath: m_Name
       value: Player
       objectReference: {fileID: 0}
-    - target: {fileID: 1260676035378969149, guid: 8b70089fe50729c4cb57adc9fa9214d0, type: 3}
-      propertyPath: m_IsActive
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5475616234287158352, guid: 8b70089fe50729c4cb57adc9fa9214d0, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 5475616234287158352, guid: 8b70089fe50729c4cb57adc9fa9214d0, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5475616234287158352, guid: 8b70089fe50729c4cb57adc9fa9214d0, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5475616234287158352, guid: 8b70089fe50729c4cb57adc9fa9214d0, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5475616234287158352, guid: 8b70089fe50729c4cb57adc9fa9214d0, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5629139469596720873, guid: 8b70089fe50729c4cb57adc9fa9214d0, type: 3}
+    - target: {fileID: 3594288002121379521, guid: 8b70089fe50729c4cb57adc9fa9214d0, type: 3}
       propertyPath: m_SortingOrder
       value: 3
       objectReference: {fileID: 0}
@@ -2466,6 +2425,10 @@ PrefabInstance:
       propertyPath: cam
       value: 
       objectReference: {fileID: 1107180152}
+    - target: {fileID: 8723558228826617528, guid: 8b70089fe50729c4cb57adc9fa9214d0, type: 3}
+      propertyPath: parryAnimation
+      value: 
+      objectReference: {fileID: 1550245171}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

@@ -1,6 +1,7 @@
+using System.Collections;
+using System.Threading;
 using UnityEngine;
 using UnityEngine.UI;
-using System.Collections;
 public class BossGreen : MonoBehaviour
 {
     [SerializeField] private float maxHP = 500f;
@@ -20,9 +21,14 @@ public class BossGreen : MonoBehaviour
     [SerializeField] private Transform playerPosition;
     [SerializeField] private int Skill2Damage = 30;
     private bool alreadyGetAttack2 = false;
-    private bool Skill2Attack = false;
+    public bool Skill2Attack = false;
+    //Skill2parry
+    [SerializeField] private float knockbackDuration = 0.15f;
+    float knockbackTimer = 0f;
+    int Skill2Parry = 0;
+    public bool DashGetParry = false;
+    Vector2 parryDirection;
     
-
     float currentHP;
     private bool changePhase = true;
     bool phase2 = true;
@@ -47,6 +53,22 @@ public class BossGreen : MonoBehaviour
             StartCoroutine(AttackLoop2());
         }
         //if (currentHP <= 0 && !phase2) { show win UI}
+
+    }
+
+    private void FixedUpdate()
+    {
+        if (DashGetParry && knockbackTimer <= knockbackDuration)
+        {
+            rb.linearVelocity = parryDirection * skill2Speed;
+            knockbackTimer += Time.fixedDeltaTime;
+        }
+        else if (DashGetParry && knockbackTimer >= knockbackDuration)
+        {
+            rb.linearVelocity = Vector2.zero;
+            knockbackTimer = 0f;
+            DashGetParry = false;
+        }
     }
 
     IEnumerator AttackLoop1()
@@ -82,8 +104,7 @@ public class BossGreen : MonoBehaviour
         BossSmile.SetActive(true);
         yield return StartCoroutine(BossDash()); yield return new WaitForSeconds(0.8f); BossSmile.SetActive(true);
         yield return StartCoroutine(BossDash()); yield return new WaitForSeconds(0.8f); BossSmile.SetActive(true);
-        yield return StartCoroutine(BossDash());
-        ;
+        yield return StartCoroutine(BossDash()); Skill2Parry = 0;
     }IEnumerator Shake()
     {
         Vector3 originalPos = transform.localPosition;
@@ -98,7 +119,8 @@ public class BossGreen : MonoBehaviour
             yield return null;
         }
         transform.localPosition = originalPos;
-    }IEnumerator BossDash()
+    }
+    IEnumerator BossDash()
     {
         Skill2Attack = true;
         Vector2 Target = playerPosition.position;
@@ -106,7 +128,12 @@ public class BossGreen : MonoBehaviour
         rb.linearVelocity = dir * skill2Speed;
         float distance = Vector2.Distance(transform.position, Target);
         float duration = distance / skill2Speed;
-        yield return new WaitForSeconds(duration);
+        float t = 0f;
+        while (t < duration+0.1 && Skill2Attack)
+        {
+            t += Time.deltaTime;
+            yield return null;
+        }
         rb.linearVelocity = Vector2.zero;   
         Skill2Attack = false;
         alreadyGetAttack2 = false;
@@ -118,18 +145,9 @@ public class BossGreen : MonoBehaviour
         Debug.Log(currentHP);
         UpdateHPbar();
     }
-    void UpdateHPbar()
-    {
-        HPfill.fillAmount = currentHP / maxHP;
-    }
-    void ChangePhase()
-    {
-        changePhase = false;
-    }
-    void HideSmile()
-    {
-        BossSmile.SetActive(false);
-    }
+    void UpdateHPbar(){ HPfill.fillAmount = currentHP / maxHP; }
+    void ChangePhase(){ changePhase = false; }
+    void HideSmile(){ BossSmile.SetActive(false); }
 
     IEnumerator AttackLoop2()
     {
@@ -166,6 +184,17 @@ public class BossGreen : MonoBehaviour
             PlayerController playerHP = other.gameObject.GetComponent<PlayerController>();
             playerHP.PlayerTakeDamage(Skill2Damage);
             alreadyGetAttack2 = true;
+        }
+    }
+
+    public void BossGetParry(Vector2 facing)
+    {
+        DashGetParry = true;
+        parryDirection = facing;
+        Skill2Parry += 1;
+        if (Skill2Parry == 3)
+        {
+            TakeDamage(Skill2Damage * 1.5f);
         }
     }
 }
